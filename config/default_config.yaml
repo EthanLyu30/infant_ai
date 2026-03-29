@@ -1,0 +1,68 @@
+# Default configuration for Infant AI Framework
+framework:
+  name: "InfantAI"
+  version: "0.1.0"
+
+# Architecture settings
+architecture:
+  hidden_dim: 128
+  latent_dim: 64
+  num_slots: 7          # Slot Attention 的 slot 数量
+  num_heads: 4
+  dropout: 0.1
+
+# Prior layer settings
+priors:
+  physics:
+    gravity: true
+    solidity: true
+    inertia: true
+    support: true
+  numerical:
+    exact_range: 4       # 精确感知的数量上限 (subitizing)
+    weber_fraction: 0.15
+  social:
+    face_detection_threshold: 0.5
+    gaze_following_weight: 0.8
+
+# Learning settings
+learning:
+  learning_rate: 0.001
+  curiosity_weight: 0.5      # α - 惊讶
+  uncertainty_weight: 0.3    # β - 不确定性
+  novelty_weight: 0.2        # γ - 新奇性
+  replay_buffer_size: 10000
+  batch_size: 64
+  ewc_lambda: 1000.0         # EWC 正则化系数
+
+# Curriculum settings
+curriculum:
+  stage_0:
+    duration: 1000
+    tasks: ["track_object", "cross_modal_matching"]
+  stage_1:
+    duration: 5000
+    tasks: ["object_permanence", "causal_exploration", "tool_use"]
+  stage_2:
+    duration: 10000
+    tasks: ["mental_simulation", "imitation", "goal_planning"]
+  stage_3:
+    duration: 20000
+    tasks: ["fast_mapping", "instruction_following", "pretend_play"]
+  stage_4:
+    duration: 50000
+    tasks: ["analogical_reasoning", "false_belief", "counterfactual"]
+
+# Environment settings
+environment:
+  type: "simple_physics"
+  render: false
+  max_objects: 10
+  world_size: [10.0, 10.0, 10.0]
+  time_step: 0.01
+
+# Teacher settings
+teacher:
+  scaffolding_zpd_range: [0.3, 0.7]  # 最近发展区难度范围
+  hint_probability: 0.5
+  socratic_mode: true
